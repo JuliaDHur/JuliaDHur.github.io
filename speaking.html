@@ -24,4 +24,41 @@ permalink: /speaking/
 <figure class="quote wide-quote"><blockquote>“INCREDIBLE professor. Julia is very engaging, thought–provoking, and incredibly knowledgeable on the subject matter. She also managed to strike a perfect balance between open discussion and lecture, beautifully incorporating both aspects into class in a very seamless and helpful way.”</blockquote><figcaption>NYU Stern MBA</figcaption></figure>
 </div></section>
 <hr>
-<section class="section"><h2>Bring these ideas to your organization</h2><p>Sessions can be tailored to your audience, goals, and organizational context. For speaking inquiries, please include your event date, audience, location, and preferred format.</p><div><a class="inquire" href="mailto:jhur@stern.nyu.edu">Inquire about speaking</a></div></section></main>
+<section class="section"><h2>Bring these ideas to your organization</h2><p>Sessions can be tailored to your audience, goals, and organizational context. For speaking inquiries, please include your event date, audience, location, and preferred format.</p><div><a class="inquire" id="speaking-inquiry" href="mailto:jhur@stern.nyu.edu" aria-haspopup="dialog">Inquire about speaking</a></div></section></main>
+<style>
+.inquiry-dialog{width:calc(100% - 40px);max-width:540px;padding:32px;border:1px solid var(--line);background:#fff;color:var(--body)}.inquiry-dialog::backdrop{background:rgba(32,30,36,.45)}.inquiry-dialog h2{font-size:1.9rem;margin:0 0 16px}.inquiry-dialog p{margin:0 0 20px}.inquiry-dialog label{display:block;font-size:.875rem;margin-bottom:6px}.inquiry-dialog input{width:100%;padding:12px;border:1px solid var(--line);font:inherit;color:var(--ink);background:var(--lavender)}.inquiry-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.inquiry-actions button,.inquiry-actions a,.inquiry-close{font:inherit;font-size:1rem;padding:10px 16px;border:1px solid var(--line);background:#fff;color:var(--purple);cursor:pointer;text-decoration:none}.inquiry-actions button{background:#ece3f5;border-color:#ece3f5;font-weight:600}.inquiry-dialog :focus-visible{outline:3px solid var(--purple);outline-offset:3px}.inquiry-dialog .inquiry-status{min-height:1.65em;font-size:.875rem;margin:14px 0}.inquiry-close{display:block;margin-left:auto;padding:7px 14px}
+</style>
+<dialog class="inquiry-dialog" id="speaking-inquiry-dialog" aria-labelledby="inquiry-title" aria-describedby="inquiry-description">
+  <h2 id="inquiry-title">Speaking inquiries</h2>
+  <p id="inquiry-description">Please email your event date, audience, location, and preferred format.</p>
+  <label for="inquiry-email">Email address</label>
+  <input id="inquiry-email" type="text" value="jhur@stern.nyu.edu" readonly>
+  <div class="inquiry-actions"><button type="button" id="copy-inquiry-email">Copy email address</button><a href="mailto:jhur@stern.nyu.edu?subject=Speaking%20Inquiry">Open email app</a></div>
+  <p class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></p>
+  <form method="dialog"><button class="inquiry-close" type="submit">Close</button></form>
+</dialog>
+<script>
+(function () {
+  var trigger = document.getElementById('speaking-inquiry');
+  var dialog = document.getElementById('speaking-inquiry-dialog');
+  var email = document.getElementById('inquiry-email');
+  var status = document.getElementById('inquiry-status');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  trigger.addEventListener('click', function (event) {
+    event.preventDefault();
+    status.textContent = '';
+    dialog.showModal();
+  });
+  document.getElementById('copy-inquiry-email').addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(email.value);
+      status.textContent = 'Email address copied.';
+    } catch (error) {
+      email.focus();
+      email.select();
+      status.textContent = 'Select and copy the email address above.';
+    }
+  });
+  dialog.addEventListener('close', function () { trigger.focus(); });
+}());
+</script>
